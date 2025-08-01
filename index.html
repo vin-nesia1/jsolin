@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON LINTER - Professional JSON Validator, Formatter & Beautifier Tool</title>
+    <meta name="description" content="Free online JSON Linter tool to validate, format, beautify and minify JSON data. Professional grade JSON validator with syntax highlighting and error detection.">
+    <meta name="keywords" content="json linter, json validator, json formatter, json beautifier, json minifier, validate json, format json, json syntax checker, json parser">
+    <meta name="author" content="VIN NESIA">
+    <link rel="canonical" href="https://jsonlint.vinnesia.my.id">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="JSON LINTER - Professional JSON Validator & Formatter Tool">
+    <meta property="og:description" content="Free online JSON Linter tool to validate, format, beautify and minify JSON data. Professional grade JSON validator with syntax highlighting.">
+    <meta property="og:url" content="https://jsonlint.vinnesia.my.id">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JSON LINTER">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="JSON LINTER - Professional JSON Validator & Formatter Tool">
+    <meta name="twitter:description" content="Free online JSON Linter tool to validate, format, beautify and minify JSON data with professional grade validation.">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-3PYZXZFNER"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-3PYZXZFNER');
+    </script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            padding: 20px 0;
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(138, 43, 226, 0.3);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background: linear-gradient(45deg, #8a2be2, #00ff7f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .site-title {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #8a2be2, #00ff7f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8a2be2, #00ff7f, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* JSON Linter Tool */
+        .linter-section {
+            margin: 40px 0;
+        }
+        
+        .tool-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-panel {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #00ff7f;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .char-count {
+            font-size: 0.9rem;
+            color: #8a2be2;
+        }
+        
+        .json-editor {
+            width: 100%;
+            height: 400px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid rgba(138, 43, 226, 0.3);
+            background: rgba(15, 52, 96, 0.5);
+            color: white;
+            font-size: 14px;
+            font-family: 'Courier New', monospace;
+            resize: none;
+            overflow-y: auto;
+        }
+        
+        .json-editor:focus {
+            outline: none;
+            border-color: #8a2be2;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+        }
+        
+        .json-editor.readonly {
+            background: rgba(15, 52, 96, 0.3);
+            cursor: default;
+        }
+        
+        .json-editor.error {
+            border-color: #ff4757;
+            background: rgba(255, 71, 87, 0.1);
+        }
+        
+        .json-editor.valid {
+            border-color: #2ed573;
+            background: rgba(46, 213, 115, 0.1);
+        }
+        
+        /* Control Panel */
+        .control-panel {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #8a2be2, #9966cc);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, #00ff7f, #32cd32);
+            color: #1a1a2e;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 127, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(45deg, #ffa502, #ff7675);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 165, 2, 0.4);
+        }
+        
+        .btn-clear {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-clear:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Status Panel */
+        .status-panel {
+            background: rgba(15, 52, 96, 0.6);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 127, 0.3);
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+        
+        .status-label {
+            font-weight: 600;
+            color: #8a2be2;
+        }
+        
+        .status-value {
+            color: #ffffff;
+        }
+        
+        .status-valid {
+            color: #2ed573;
+        }
+        
+        .status-invalid {
+            color: #ff4757;
+        }
+        
+        /* Error Display */
+        .error-panel {
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid #ff4757;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        .error-panel.show {
+            display: block;
+        }
+        
+        .error-title {
+            color: #ff4757;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .error-message {
+            color: #ffffff;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.98) 0%, rgba(16, 33, 62, 0.95) 100%);
+            padding: 50px 0 0;
+            margin-top: 80px;
+            border-top: 3px solid transparent;
+            border-image: linear-gradient(90deg, #8a2be2, #00ff7f, #8a2be2) 1;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8a2be2, #00ff7f, #8a2be2, transparent);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+        
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-section h4 {
+            color: #00ff7f;
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .footer-section .icon {
+            font-size: 20px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-section li {
+            line-height: 1.6;
+        }
+        
+        .footer-section a {
+            color: #8a2be2;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+            border-radius: 4px;
+        }
+        
+        .footer-section a:hover {
+            color: #00ff7f;
+            transform: translateX(5px);
+            text-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+        }
+        
+        .footer-section .email-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .footer-section .email-links a {
+            color: #00ff7f;
+            text-decoration: underline;
+            font-size: 0.95rem;
+            padding: 8px 12px;
+            background: rgba(0, 255, 127, 0.1);
+            border-radius: 6px;
+            border: 1px solid rgba(0, 255, 127, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section .email-links a:hover {
+            background: rgba(0, 255, 127, 0.2);
+            border-color: rgba(0, 255, 127, 0.4);
+            transform: translateX(0);
+            box-shadow: 0 2px 10px rgba(0, 255, 127, 0.2);
+        }
+        
+        .footer-section .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .footer-section .social-links a {
+            color: #ffd700;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 10px 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section .social-links a:hover {
+            background: rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.4);
+            transform: translateX(0) scale(1.02);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding: 25px 20px;
+            border-top: 2px solid rgba(138, 43, 226, 0.2);
+            background: rgba(15, 52, 96, 0.3);
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            position: relative;
+        }
+        
+        .footer-bottom::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #8a2be2, transparent);
+        }
+        
+        .footer-bottom p {
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        /* Responsive Footer */
+        @media (max-width: 1200px) {
+            .footer-content {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .footer {
+                padding: 40px 0 0;
+                margin-top: 60px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 25px;
+                padding: 0 15px;
+            }
+            
+            .footer-section h4 {
+                font-size: 1rem;
+                justify-content: center;
+                text-align: center;
+            }
+            
+            .footer-section ul {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-section a {
+                justify-content: center;
+            }
+            
+            .footer-section .email-links a,
+            .footer-section .social-links a {
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                padding: 20px 15px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-content {
+                gap: 20px;
+            }
+            
+            .footer-section .email-links a,
+            .footer-section .social-links a {
+                font-size: 0.9rem;
+                padding: 8px 10px;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .tool-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .json-editor {
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .site-title {
+                font-size: 22px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .json-editor {
+                height: 250px;
+            }
+        }
+        
+        .icon {
+            font-size: 18px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <img src="logo.png" alt="JSON Linter Logo" class="logo">
+                <h1 class="site-title">JSON LINTER</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Professional JSON Linter</h1>
+            <p>Validate, format, beautify and minify your JSON data with our advanced JSON linter tool. Real-time syntax checking, error detection, and professional formatting capabilities.</p>
+        </div>
+    </section>
+
+    <!-- JSON Linter Tool -->
+    <section class="linter-section">
+        <div class="container">
+            <!-- Control Panel -->
+            <div class="control-panel">
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="validateJSON()">
+                        ✅ Validate JSON
+                    </button>
+                    <button class="btn btn-success" onclick="formatJSON()">
+                        ✨ Format & Beautify
+                    </button>
+                    <button class="btn btn-warning" onclick="minifyJSON()">
+                        📦 Minify JSON
+                    </button>
+                    <button class="btn btn-clear" onclick="clearAll()">
+                        🧹 Clear All
+                    </button>
+                </div>
+                
+                <div class="status-panel">
+                    <div class="status-item">
+                        <span class="status-label">Status:</span>
+                        <span id="jsonStatus" class="status-value">Ready</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Characters:</span>
+                        <span id="charCount" class="status-value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Lines:</span>
+                        <span id="lineCount" class="status-value">0</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Size:</span>
+                        <span id="sizeInfo" class="status-value">0 bytes</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- JSON Editor Panels -->
+            <div class="tool-container">
+                <!-- Input Panel -->
+                <div class="tool-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="icon">📝</span>
+                            JSON Input
+                        </div>
+                        <div class="char-count" id="inputCharCount">0 characters</div>
+                    </div>
+                    <textarea 
+                        id="jsonInput" 
+                        class="json-editor" 
+                        placeholder='Enter your JSON here...
+Example:
+{
+  "name": "John Doe",
+  "age": 30,
+  "city": "New York",
+  "hobbies": ["reading", "coding", "traveling"]
+}'
+                        oninput="updateStats()"
+                    ></textarea>
+                </div>
+                
+                <!-- Output Panel -->
+                <div class="tool-panel">
+                    <div class="panel-header">
+                        <div class="panel-title">
+                            <span class="icon">📄</span>
+                            JSON Output
+                        </div>
+                        <div class="char-count" id="outputCharCount">0 characters</div>
+                    </div>
+                    <textarea 
+                        id="jsonOutput" 
+                        class="json-editor readonly" 
+                        placeholder="Formatted JSON will appear here..."
+                        readonly
+                    ></textarea>
+                </div>
+            </div>
+            
+            <!-- Error Panel -->
+            <div id="errorPanel" class="error-panel">
+                <div class="error-title">
+                    <span class="icon">❌</span>
+                    JSON Validation Error
+                </div>
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><span class="icon">🧭</span>Navigation</h4>
+                    <ul>
+                        <li><a href="https://www.vinnesia.my.id">Homepage</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><span class="icon">📖</span>Help</h4>
+                    <ul>
+                        <li><a href="#how-to-use">How to Use Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><span class="icon">⚖️</span>Legal</h4>
+                    <ul>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><span class="icon">📧</span>Email</h4>
+                    <div class="email-links">
+                        <div><a href="mailto:admin@vinnesia.my.id">admin@vinnesia.my.id</a></div>
+                        <div><a href="mailto:support@vinnesia.my.id">support@vinnesia.my.id</a></div>
+                        <div><a href="mailto:privacy@vinnesia.my.id">privacy@vinnesia.my.id</a></div>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><span class="icon">📱</span>Social Media</h4>
+                    <div class="social-links">
+                        <a href="#instagram">📷 Instagram</a>
+                        <a href="#whatsapp">💬 WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 VIN NESIA. All rights reserved. Built with ❤️ for everyone.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isValidJSON = false;
+        
+        function validateJSON() {
+            const input = document.getElementById('jsonInput').value.trim();
+            const output = document.getElementById('jsonOutput');
+            const errorPanel = document.getElementById('errorPanel');
+            const jsonStatus = document.getElementById('jsonStatus');
+            
+            if (!input) {
+                showError('Please enter JSON data to validate');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 2);
+                
+                output.value = formatted;
+                output.className = 'json-editor readonly valid';
+                
+                hideError();
+                jsonStatus.innerHTML = '<span class="status-valid">✅ Valid JSON</span>';
+                isValidJSON = true;
+                
+                updateOutputStats();
+                
+            } catch (error) {
+                showError(error.message);
+                output.value = '';
+                output.className = 'json-editor readonly error';
+                jsonStatus.innerHTML = '<span class="status-invalid">❌ Invalid JSON</span>';
+                isValidJSON = false;
+            }
+        }
+        
+        function formatJSON() {
+            const input = document.getElementById('jsonInput').value.trim();
+            const output = document.getElementById('jsonOutput');
+            
+            if (!input) {
+                showError('Please enter JSON data to format');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(input);
+                const formatted = JSON.stringify(parsed, null, 4);
+                
+                output.value = formatted;
+                output.className = 'json-editor readonly valid';
+                
+                hideError();
+                document.getElementById('jsonStatus').innerHTML = '<span class="status-valid">✅ Formatted Successfully</span>';
+                isValidJSON = true;
+                
+                updateOutputStats();
+                
+            } catch (error) {
+                showError(error.message);
+                output.value = '';
+                output.className = 'json-editor readonly error';
+                document.getElementById('jsonStatus').innerHTML = '<span class="status-invalid">❌ Format Failed</span>';
+                isValidJSON = false;
+            }
+        }
+        
+        function minifyJSON() {
+            const input = document.getElementById('jsonInput').value.trim();
+            const output = document.getElementById('jsonOutput');
+            
+            if (!input) {
+                showError('Please enter JSON data to minify');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(input);
+                const minified = JSON.stringify(parsed);
+                
+                output.value = minified;
+                output.className = 'json-editor readonly valid';
+                
+                hideError();
+                document.getElementById('jsonStatus').innerHTML = '<span class="status-valid">✅ Minified Successfully</span>';
+                isValidJSON = true;
+                
+                updateOutputStats();
+                
+            } catch (error) {
+                showError(error.message);
+                output.value = '';
+                output.className = 'json-editor readonly error';
+                document.getElementById('jsonStatus').innerHTML = '<span class="status-invalid">❌ Minify Failed</span>';
+                isValidJSON = false;
+            }
+        }
+        
+        function clearAll() {
+            document.getElementById('jsonInput').value = '';
+            document.getElementById('jsonOutput').value = '';
+            document.getElementById('jsonOutput').className = 'json-editor readonly';
+            document.getElementById('jsonStatus').innerHTML = 'Ready';
+            hideError();
+            updateStats();
+            updateOutputStats();
+            isValidJSON = false;
+        }
+        
+        function showError(message) {
+            const errorPanel = document.getElementById('errorPanel');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.textContent = message;
+            errorPanel.classList.add('show');
+        }
+        
+        function hideError() {
+            const errorPanel = document.getElementById('errorPanel');
+            errorPanel.classList.remove('show');
+        }
+        
+        function updateStats() {
+            const input = document.getElementById('jsonInput').value;
+            const charCount = input.length;
+            const lineCount = input.split('\n').length;
+            const sizeBytes = new Blob([input]).size;
+            
+            document.getElementById('charCount').textContent = charCount;
+            document.getElementById('lineCount').textContent = lineCount;
+            document.getElementById('sizeInfo').textContent = formatBytes(sizeBytes);
+            document.getElementById('inputCharCount').textContent = `${charCount} characters`;
+        }
+        
+        function updateOutputStats() {
+            const output = document.getElementById('jsonOutput').value;
+            const charCount = output.length;
+            document.getElementById('outputCharCount').textContent = `${charCount} characters`;
+        }
+        
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 bytes';
+            const k = 1024;
+            const sizes = ['bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+        
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey || e.metaKey) {
+                switch(e.key) {
+                    case 'Enter':
+                        e.preventDefault();
+                        validateJSON();
+                        break;
+                    case 'f':
+                        e.preventDefault();
+                        formatJSON();
+                        break;
+                    case 'm':
+                        e.preventDefault();
+                        minifyJSON();
+                        break;
+                }
+            }
+        });
+        
+        // Initialize
+        window.addEventListener('load', function() {
+            updateStats();
+        });
+    </script>
+</body>
+</html>
